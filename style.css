@@ -1,0 +1,73 @@
+:root {
+    --bg: #f8f9fa;
+    --node-fill: #ffffff;
+    --node-stroke: #dee2e6;
+    --active-bg: #a5d8ff; /* Light Blue */
+    --active-border: #1971c2;
+    --compare-bg: #fff3bf; /* Light Yellow */
+    --compare-border: #f08c00;
+}
+
+body { background: var(--bg); font-family: 'Segoe UI', sans-serif; margin: 0; padding: 20px; }
+.main-wrapper { max-width: 1000px; margin: auto; text-align: center; }
+
+header { background: #fff; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+
+input { padding: 10px; border-radius: 8px; border: 1px solid #ccc; width: 220px; }
+
+.btn { padding: 10px 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin: 5px; transition: 0.2s; }
+.btn-primary { background: #d3f9d8; color: #2b8a3e; }
+.btn-clear { background: #f1f3f5; color: #495057; }
+.btn-alt { background: #e3fafc; color: #0b7285; }
+
+.status-box { margin-top: 15px; font-weight: bold; color: #495057; }
+
+.array-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    height: 150px; /* Taller to allow floating */
+    margin: 20px 0;
+    align-items: center;
+}
+
+/* THE FLOAT EFFECT */
+.sort-node {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--node-fill);
+    border: 2px solid var(--node-stroke);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Float and Glow when comparing */
+.node-comparing {
+    background: var(--compare-bg) !important;
+    border-color: var(--compare-border) !important;
+    transform: translateY(-25px) scale(1.1);
+    box-shadow: 0 10px 20px rgba(240, 140, 0, 0.3);
+    z-index: 10;
+}
+
+/* Float and Pulse when swapping/active */
+.node-active {
+    background: var(--active-bg) !important;
+    border-color: var(--active-border) !important;
+    transform: translateY(-25px) scale(1.2);
+    box-shadow: 0 10px 20px rgba(25, 113, 194, 0.4);
+    z-index: 11;
+}
+
+/* Tree visualization styles */
+#tree-canvas { background: white; border-radius: 15px; margin-top: 20px; height: 400px; }
+.link { stroke: #adb5bd; stroke-width: 2px; fill: none; }
+.node circle { fill: #fff; stroke: #dee2e6; stroke-width: 2px; transition: all 0.4s; }
+.node.comparing circle { fill: var(--compare-bg); stroke: var(--compare-border); r: 25; }
+.node.active circle { fill: var(--active-bg); stroke: var(--active-border); r: 28; }

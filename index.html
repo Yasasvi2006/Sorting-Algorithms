@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sorting Lab | Dynamic Visuals</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="main-wrapper">
+        <header>
+            <h1>Sorting Algorithms Visualizations</h1>
+            <div class="control-panel">
+                <input type="text" id="user-input" placeholder="e.g. 40, 10, 30, 20">
+                <button onclick="setCustomArray()" class="btn btn-primary">Set Array</button>
+                <button onclick="resetArray()" class="btn btn-clear">Randomize</button>
+            </div>
+            <div class="sort-buttons">
+                <button onclick="bubbleSort()" class="btn btn-alt">Bubble Sort</button>
+                <button onclick="insertionSort()" class="btn btn-alt">Insertion Sort</button>
+                <button onclick="selectionSort()" class="btn btn-alt">Selection Sort</button>
+                <button onclick="startHeapSort()" class="btn btn-alt">Heap Sort (Tree)</button>
+            </div>
+            <div class="status-box">
+                <strong>Status:</strong> <span id="status-text">Ready</span>
+            </div>
+        </header>
+
+        <section class="display-area">
+            <div id="array-container" class="array-container"></div>
+            <div id="tree-canvas" style="display: none;"></div>
+
+            <div id="complexity-info" class="complexity-card" style="display: none;">
+                <h3>Algorithm: <span id="algo-name">-</span></h3>
+                <p><strong>Worst Case:</strong> <span id="worst-case">-</span></p>
+                <p><strong>Average Case:</strong> <span id="avg-case">-</span></p>
+                <p><strong>Best Case:</strong> <span id="best-case">-</span></p>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
